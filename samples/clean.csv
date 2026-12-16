@@ -1,0 +1,9 @@
+First Name,Last Name,Email,Phone Number,Company Name,Contact owner,Lifecycle Stage,Lead Status,Create Date,Last Activity Date,Email subscription status,Original Source
+Alice,Anderson,alice@acme.example.com,+1 415 555 0132,Acme Ltd,Sarah Khan,Customer,Connected,2026-03-02,2026-12-09,Subscribed,Organic Search
+Bob,Brown,bob@beta.example.co.uk,+44 20 7946 0958,Beta Ltd,Sarah Khan,Opportunity,Open Deal,2026-04-11,2026-12-08,Subscribed,Paid Search
+Carol,Clark,carol@gamma.example.com,+1 212 555 0147,Gamma Inc,Omar Ali,Sales Qualified Lead,In Progress,2026-05-20,2026-12-07,Subscribed,Referrals
+Dave,Doe,dave@delta.example.com,+1 312 555 0119,Delta Co,Omar Ali,Marketing Qualified Lead,Attempted to Contact,2026-06-01,2026-12-06,Subscribed,Social Media
+Erin,Evans,erin@epsilon.example.com,+61 2 5550 1234,Epsilon Pty,Sarah Khan,Lead,Connected,2026-08-15,2026-12-05,Subscribed,Organic Search
+Frank,Fox,frank@zeta.example.com,+1 646 555 0173,Zeta LLC,Omar Ali,Subscriber,New,2026-09-01,2026-12-04,Subscribed,Email Marketing
+Grace,Green,grace@eta.example.com,+1 917 555 0128,Eta Group,Sarah Khan,Evangelist,,2026-02-14,2026-12-10,Subscribed,Referrals
+Heidi,Hill,heidi@theta.example.com,+49 30 5550 1234,Theta GmbH,Omar Ali,Lead,Open,2026-10-03,2026-12-03,Subscribed,Direct Traffic

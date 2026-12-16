@@ -1,0 +1,9 @@
+First Name,Last Name,Email,Phone Number,Company Name,Contact owner,Lifecycle Stage,Lead Status,Create Date,Last Activity Date,Email subscription status,Original Source
+Alice,Anderson,alice@acme.example.com,,Acme Ltd,Sarah Khan,Lead,Connected,2026-03-02,2026-12-09,Subscribed,Organic Search
+Bob,Brown,bob@gmail.con,+1 415 555 0133,Beta Ltd,Sarah Khan,Lead,Open,2026-04-11,2026-12-08,Subscribed,Paid Search
+,,info@partner.example.com,+1 212 555 0148,Partner Co,Omar Ali,Lead,New,2026-05-20,2026-12-07,Subscribed,Referrals
+Judy,Jones,judy@mailinator.com,+1 312 555 0120,Judy Co,Omar Ali,Subscriber,New,2026-06-01,2026-12-06,Subscribed,Social Media
+Ivan,Ivanov,ivan@iota.example.com,+1 646 555 0174,Iota LLC,Sarah Khan,Lead,Bad Timing,2025-11-01,2026-05-01,Subscribed,Direct Traffic
+Quinn,Quinn,quinn@kappa.example.com,+1 917 555 0129,Kappa Inc,Omar Ali,Lead,New,2026-01-15,,Subscribed,Organic Search
+Mia,Moore,mia@gmail.com,+44 20 7946 0959,Mu Ltd,Sarah Khan,Lead,Connected,2026-08-15,2026-12-05,Subscribed,Referrals
+Dave,Doe,dave@delta.example.com,+61 2 5550 1235,,,Lead,Open,2026-09-01,2026-12-10,Subscribed,Email Marketing

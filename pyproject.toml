@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hubspot-contact-doctor"
+version = "1.0.0"
+description = "Offline auditor for a HubSpot contacts CSV export: invalid and mistyped addresses, duplicates by email and phone, missing name, company, owner and phone, lifecycle and lead status contradictions, opted-out contacts in a mailable export, never-engaged and stale contacts, role, disposable and free-mail addresses"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+[project.scripts]
+hubspot-contact-doctor = "hubspot_contact_doctor:main_entry"
+
+[tool.setuptools]
+py-modules = ["hubspot_contact_doctor"]

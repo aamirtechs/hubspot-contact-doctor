@@ -1,0 +1,25 @@
+First Name,Last Name,Email,Phone Number,Company Name,Contact owner,Lifecycle Stage,Lead Status,Create Date,Last Activity Date,Email subscription status,Original Source
+Alice,Anderson,alice@acme.example.com,+1 415 555 0132,Acme Ltd,Sarah Khan,Customer,Connected,2026-03-02,2026-12-09,Subscribed,Organic Search
+Bad,Row,not-an-email,+1 415 555 0133,Badrow Co,Sarah Khan,Lead,Open,2026-06-01,2026-12-01,Subscribed,Paid Search
+Bob,Brown,bob@gmial.com,+1 212 555 0147,Beta Ltd,Omar Ali,Lead,Open,2026-08-01,2026-12-02,Subscribed,Referrals
+Carol,Clark,CAROL@gamma.example.com,+1 312 555 0119,Gamma Inc,Sarah Khan,Lead,Connected,2026-05-20,2026-12-01,Subscribed,Organic Search
+Carol,Clark,carol@gamma.example.com,+1 312 555 0120,Gamma Inc,Omar Ali,Lead,Connected,2026-05-21,2026-12-01,Subscribed,Social Media
+Dave,Shop,dave+shop@delta.example.com,+1 646 555 0173,Delta Co,Sarah Khan,Lead,Open,2026-06-02,2026-12-05,Subscribed,Organic Search
+Dave,Doe,dave@delta.example.com,+1 646 555 0174,Delta Co,Omar Ali,Lead,Open,2026-06-03,2026-12-06,Subscribed,Direct Traffic
+Eve,Evans,eve@epsilon.example.com,+61 2 5550 1234,Epsilon Pty,Sarah Khan,Lead,Bad Timing,2025-09-01,2026-12-02,Unsubscribed,Email Marketing
+Frank,Fox,frank@zeta.example.com,+1 917 555 0128,Zeta LLC,Omar Ali,Subscriber,New,2025-11-01,2026-12-03,Unsubscribed,Email Marketing
+Grace,Green,grace@eta.example.com,,,,Lead,,2026-08-01,2026-12-04,Subscribed,Social Media
+Heidi,Hill,heidi@theta.example.com,+49 30 5550 1234,Theta GmbH,Sarah Khan,Lead,New,2026-01-15,,Subscribed,Organic Search
+Ivan,Ivanov,ivan@iota.example.com,+1 202 555 0155,Iota LLC,Omar Ali,Lead,Bad Timing,2025-06-01,2026-04-01,Subscribed,Direct Traffic
+,,info@partner.example.com,+1 202 555 0156,Partner Co,Sarah Khan,Lead,New,2026-08-01,2026-12-04,Subscribed,Referrals
+Judy,Jones,judy@mailinator.com,+1 202 555 0157,Judy Co,Omar Ali,Subscriber,New,2026-08-01,2026-12-03,Subscribed,Social Media
+Karl,King,karl@kappa.example.com,+1 202 555 0158,Kappa Inc,Sarah Khan,Customer,New,2026-02-01,2026-12-05,Subscribed,Organic Search
+Leo,Lane,leo@lambda.example.com,+1 202 555 0159,Lambda Ltd,Omar Ali,Subscriber,Connected,2026-08-01,2026-12-02,Subscribed,Paid Search
+Mia,Moore,mia@gmail.com,+44 20 7946 0958,Mu Ltd,Sarah Khan,Lead,Connected,2026-08-01,2026-12-05,Subscribed,Referrals
+Noah,Nash,noah@nu.example.com,123,Nu Co,Omar Ali,Lead,Open,2026-08-01,2026-12-05,Subscribed,Organic Search
+Olga,Olsen,,+1 202 555 0160,Omicron Oy,Sarah Khan,Lead,Open,2026-07-01,2026-12-06,Subscribed,Direct Traffic
+Peter,Park,peter@acme.example.com,+1 (415) 555-0132,Acme Ltd,Omar Ali,Lead,Open,2026-09-10,2026-12-07,Subscribed,Referrals
+Test,,test@rho.example.com,+1 202 555 0161,Unknown,Sarah Khan,Lead,New,2026-10-01,2026-12-08,Subscribed,Social Media
+Sara,Stone,sara@sigma.example.com,+1 202 555 0162,Sigma Inc,Omar Ali,Lead,Open,not-a-date,2026-12-09,Subscribed,Organic Search
+Tom,Taylor,tom@tau.example.com,+1 202 555 0163,Tau Ltd,Sarah Khan,Partner,Hot,2026-08-15,2026-12-10,Subscribed,Paid Search
+Uma,Underwood,uma@upsilon.example.com,+1 202 555 0164,Upsilon Co,Omar Ali,Lead,Unqualified,2026-08-20,2026-12-10,Subscribed,Email Marketing
