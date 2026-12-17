@@ -1105,7 +1105,7 @@ def render_text(summary, findings, opts):
     else:
         lines.append("")
         lines.append("No findings. This contact list is clean.")
-    return "\n".join(lines) + "\n"
+    return chr(10).join(lines) + chr(10)
 
 
 def render_csv(findings):
@@ -1388,8 +1388,7 @@ def main(argv=None):
                 old_opts["has_" + field + "_column"] = field in old_col_for
         diff = diff_exports(old_rows, rows, old_opts, opts)
         if fmt == "json":
-            report = json.dumps({"tool": "hubspot-contact-doctor", "version": VERSION, "diff": diff}, indent=2) + "
-"
+            report = json.dumps({"tool": "hubspot-contact-doctor", "version": VERSION, "diff": diff}, indent=2) + chr(10)
         elif fmt == "csv":
             report = render_diff_csv(diff)
         else:
