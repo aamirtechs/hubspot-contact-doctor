@@ -48,6 +48,7 @@ VERSION = "1.0.0"
 # Create Date, Last Activity Date) and the snake_case shape an
 # API or spreadsheet round-trip produces.
 FIELD_HEADERS = {
+    "vid": ["vid", "record id", "contact id", "hs object id"],
     "email": ["email", "email address", "e mail",
               "contact email", "primary email"],
     "first_name": ["first name", "firstname"],
@@ -1104,7 +1105,7 @@ def render_text(summary, findings, opts):
     else:
         lines.append("")
         lines.append("No findings. This contact list is clean.")
-    return "\n".join(lines) + "\n"
+    return chr(10).join(lines) + chr(10)
 
 
 def render_csv(findings):
@@ -1190,6 +1191,104 @@ def as_of_date(text):
     return parsed
 
 
+def _diff_identity(row):
+    email = normalize_email(row.get("email") or "", strip_plus=False)
+    if email:
+        return email
+    vid = (row.get("vid") or "").strip()
+    return "vid:" + vid if vid else None
+
+
+def _index_contacts(rows):
+    indexed = {}
+    unkeyed = 0
+    for row in rows:
+        identity = _diff_identity(row)
+        if identity is None or identity in indexed:
+            unkeyed += 1
+            continue
+        indexed[identity] = row
+    return indexed, unkeyed
+
+
+def diff_exports(old_rows, new_rows, old_opts, new_opts):
+    old_index, old_unkeyed = _index_contacts(old_rows)
+    new_index, new_unkeyed = _index_contacts(new_rows)
+    added = sorted(set(new_index) - set(old_index))
+    removed = sorted(set(old_index) - set(new_index))
+    changed = []
+    for identity in sorted(set(old_index) & set(new_index)):
+        changes = []
+        for field in FIELD_HEADERS:
+            old_value = (old_index[identity].get(field) or "").strip()
+            new_value = (new_index[identity].get(field) or "").strip()
+            if field == "email":
+                old_cmp, new_cmp = old_value.lower(), new_value.lower()
+            else:
+                old_cmp, new_cmp = old_value, new_value
+            if old_cmp != new_cmp:
+                changes.append({"field": field, "from": old_value, "to": new_value})
+        if changes:
+            changed.append({"contact": identity, "changes": changes})
+    old_findings = audit(old_rows, old_opts)
+    new_findings = audit(new_rows, new_opts)
+    old_summary = summarize(old_rows, old_findings, old_opts)
+    new_summary = summarize(new_rows, new_findings, new_opts)
+    old_counts = Counter(f.code for f in old_findings)
+    new_counts = Counter(f.code for f in new_findings)
+    check_deltas = {}
+    for code in sorted(set(old_counts) | set(new_counts)):
+        if old_counts[code] != new_counts[code]:
+            check_deltas[code] = {"old": old_counts[code], "new": new_counts[code], "delta": new_counts[code] - old_counts[code]}
+    return {
+        "added": added,
+        "removed": removed,
+        "changed": changed,
+        "counts": {"added": len(added), "removed": len(removed), "changed": len(changed)},
+        "health": {"old": old_summary["health_score"], "new": new_summary["health_score"], "delta": new_summary["health_score"] - old_summary["health_score"]},
+        "check_deltas": check_deltas,
+        "unkeyed": {"old": old_unkeyed, "new": new_unkeyed},
+        "old_summary": old_summary,
+        "new_summary": new_summary,
+    }
+
+
+def render_diff_text(diff):
+    lines = ["Added contacts: %d" % len(diff["added"])]
+    lines += ["  + " + contact for contact in diff["added"]]
+    lines.append("Removed contacts: %d" % len(diff["removed"]))
+    lines += ["  - " + contact for contact in diff["removed"]]
+    lines.append("Changed contacts: %d" % len(diff["changed"]))
+    for entry in diff["changed"]:
+        for change in entry["changes"]:
+            lines.append("  ~ %s: %s: %s -> %s" % (entry["contact"], change["field"], change["from"] or "(empty)", change["to"] or "(empty)"))
+    health = diff["health"]
+    lines.append("Health score: %d -> %d (%+d)" % (health["old"], health["new"], health["delta"]))
+    if diff["check_deltas"]:
+        lines.append("Check deltas:")
+        for code, delta in diff["check_deltas"].items():
+            lines.append("  %s: %d -> %d (%+d)" % (code, delta["old"], delta["new"], delta["delta"]))
+    else:
+        lines.append("Check deltas: none")
+    return "
+".join(lines) + "
+"
+
+
+def render_diff_csv(diff):
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["change", "contact", "field", "from", "to"])
+    for contact in diff["added"]:
+        writer.writerow(["added", contact, "", "", ""])
+    for contact in diff["removed"]:
+        writer.writerow(["removed", contact, "", "", ""])
+    for entry in diff["changed"]:
+        for change in entry["changes"]:
+            writer.writerow(["changed", entry["contact"], change["field"], change["from"], change["to"]])
+    return out.getvalue()
+
+
 def build_parser():
     p = argparse.ArgumentParser(
         prog="hubspot-contact-doctor",
@@ -1242,6 +1341,7 @@ def build_parser():
                         "for human review; nothing is sent "
                         "anywhere and customers are never "
                         "included")
+    p.add_argument("--diff", metavar="OLD.csv", help="compare against an older contacts export and report added, removed and changed contacts plus the health-score delta")
     p.add_argument("--verbose", action="store_true",
                    help="show every finding, not just examples")
     p.add_argument("--max-examples", type=int, default=3)
@@ -1275,6 +1375,39 @@ def main(argv=None):
     for field in FIELD_HEADERS:
         if field != "email":
             opts["has_" + field + "_column"] = field in col_for
+    if args.diff:
+        try:
+            old_rows, old_header, old_col_for, old_header_for = load_rows(args.diff)
+        except UsageError as exc:
+            print("hubspot-contact-doctor: %s" % exc, file=sys.stderr)
+            return 2
+        old_opts = dict(opts)
+        old_opts["subscription_optout_flag"] = old_header_for.get("subscription") in OPT_OUT_FLAG_HEADERS
+        for field in FIELD_HEADERS:
+            if field != "email":
+                old_opts["has_" + field + "_column"] = field in old_col_for
+        diff = diff_exports(old_rows, rows, old_opts, opts)
+        if fmt == "json":
+            report = json.dumps({"tool": "hubspot-contact-doctor", "version": VERSION, "diff": diff}, indent=2) + chr(10)
+        elif fmt == "csv":
+            report = render_diff_csv(diff)
+        else:
+            report = render_diff_text(diff)
+        if args.out:
+            try:
+                with open(args.out, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(report)
+            except OSError as exc:
+                print("hubspot-contact-doctor: cannot write %s: %s" % (args.out, exc), file=sys.stderr)
+                return 2
+        else:
+            sys.stdout.write(report)
+        summary = diff["new_summary"]
+        if args.fail_on == "error" and summary["errors"]:
+            return 1
+        if args.fail_on == "warning" and (summary["errors"] or summary["warnings"]):
+            return 1
+        return 0
     findings = audit(rows, opts)
     summary = summarize(rows, findings, opts)
     if args.cleanup_out:
